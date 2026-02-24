@@ -1,0 +1,224 @@
+/* ========================= */
+/* HERO BACKGROUND SECTION   */
+/* ========================= */
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(-45deg, #070707, #2a0845, #93a9b8, #924d52);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  transition: background 0.6s ease;
+}
+
+/* Animated gradient */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating glowing circles */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
+  animation: float 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.hero::before {
+  top: -150px;
+  left: -150px;
+}
+
+.hero::after {
+  bottom: -150px;
+  right: -150px;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(40px,40px); }
+  100% { transform: translate(0,0); }
+}
+
+/* ========================= */
+/* MAIN CONTAINER            */
+/* ========================= */
+
+.hero-container {
+  width: 90%;
+  max-width: 1300px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+/* ========================= */
+/* TEXT SECTION              */
+/* ========================= */
+
+.text-section {
+  width: 45%;
+}
+
+.glass-card {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-card h1 {
+  font-size: 52px;
+  margin-bottom: 10px;
+}
+
+.glass-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #ffcc00;
+}
+
+.glass-card p {
+  margin-bottom: 25px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ========================= */
+/* BUTTONS                   */
+/* ========================= */
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.primary {
+  background: #ffcc00;
+  color: black;
+}
+
+.primary:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #ffcc00;
+}
+
+.secondary {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+
+.secondary:hover {
+  background: white;
+  color: black;
+  transform: scale(1.08);
+}
+
+/* ========================= */
+/* IMAGE SECTION             */
+/* ========================= */
+
+.image-section {
+  position: relative;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-image {
+  width: 500px;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+  transition: transform 0.6s ease;
+}
+
+.car-image:hover {
+  transform: scale(1.05) rotate(-3deg);
+}
+
+/* ========================= */
+/* ARROWS                    */
+/* ========================= */
+
+.arrow {
+  position: absolute;
+  background: white;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+.arrow:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px white;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+/* ========================= */
+/* RESPONSIVE DESIGN         */
+/* ========================= */
+
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .text-section,
+  .image-section {
+    width: 100%;
+  }
+
+  .car-image {
+    width: 320px;
+    margin-top: 30px;
+  }
+} 

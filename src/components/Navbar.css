@@ -1,0 +1,112 @@
+/* ========================= */
+/* NAVBAR CONTAINER          */
+/* ========================= */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 20px 60px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.4);
+
+  border-bottom: 2px solid #ffcc00;
+  z-index: 100;
+}
+
+/* ========================= */
+/* LOGO                      */
+/* ========================= */
+
+.logo img {
+  width: 160px;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.6));
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+/* ========================= */
+/* NAV LINKS                 */
+/* ========================= */
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links li {
+  position: relative;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect underline */
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #ffcc00;
+  transition: width 0.3s ease;
+}
+
+.nav-links li:hover {
+  color: #ffcc00;
+}
+
+.nav-links li:hover::after {
+  width: 100%;
+}
+
+/* ========================= */
+/* SHOPPING BAG ICON         */
+/* ========================= */
+
+.bag {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+.bag:hover {
+  background: #ffcc00;
+  transform: scale(1.1);
+}
+
+.bag:hover svg {
+  color: black;
+}
+
+/* ========================= */
+/* RESPONSIVE DESIGN         */
+/* ========================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 15px 25px;
+  }
+
+  .nav-links {
+    display: none; /* Hide menu on mobile */
+  }
+
+  .logo img {
+    width: 120px;
+  }
+}
